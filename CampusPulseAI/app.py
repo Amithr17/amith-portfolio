@@ -16,13 +16,180 @@ st.set_page_config(page_title="CampusPulse AI", page_icon="🎓", layout="wide")
 st.markdown(
     """
     <style>
-    .stApp {background: #f5f7fb;}
-    .block-container {max-width: 1240px; padding-top: 1.4rem; padding-bottom: 3rem;}
-    .hero {padding: 1.7rem 1.9rem; border-radius: 18px; color: white;
-           background: linear-gradient(115deg,#14213d,#315b91); margin-bottom: 1.2rem;}
-    .hero h1 {color:white; margin:0; font-size:2.15rem;}
-    .hero p {color:#e5edf8; margin:.4rem 0 0 0; font-size:1rem;}
-    .small-note {color:#667085; font-size:.88rem;}
+    :root { color-scheme: light; }
+
+    .stApp,
+    [data-testid="stAppViewContainer"] {
+        background: #f3f7fd;
+        color: #17324d;
+    }
+
+    .block-container {
+        max-width: 1240px;
+        padding-top: 1.4rem;
+        padding-bottom: 3rem;
+    }
+
+    header[data-testid="stHeader"] {
+        background: rgba(243, 247, 253, 0.92);
+    }
+
+    [data-testid="stSidebar"] {
+        background: #e8f1fb;
+        border-right: 1px solid #d2e1f1;
+    }
+
+    [data-testid="stSidebar"] * {
+        color: #173b5d;
+    }
+
+    .hero {
+        padding: 1.9rem 2rem;
+        border-radius: 20px;
+        color: #ffffff;
+        background: linear-gradient(115deg, #12385f 0%, #1e5b96 58%, #347fbd 100%);
+        box-shadow: 0 12px 28px rgba(27, 78, 125, 0.16);
+        margin-bottom: 1.35rem;
+    }
+
+    .hero h1 {
+        color: #ffffff !important;
+        margin: 0;
+        font-size: 2.2rem;
+        letter-spacing: -0.025em;
+    }
+
+    .hero p {
+        color: #e5f1ff !important;
+        margin: .45rem 0 0 0;
+        font-size: 1rem;
+    }
+
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+    .stApp p, .stApp li, .stApp label,
+    [data-testid="stMarkdownContainer"] {
+        color: #17324d;
+    }
+
+    .stCaption, [data-testid="stCaptionContainer"] {
+        color: #58718a !important;
+    }
+
+    .small-note {
+        color: #58718a;
+        font-size: .88rem;
+    }
+
+    /* Tabs */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: .45rem;
+        border-bottom: 1px solid #cbdced;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        color: #45627f;
+        background: transparent;
+        border-radius: 10px 10px 0 0;
+        padding: .65rem .85rem;
+    }
+
+    .stTabs [data-baseweb="tab"]:hover {
+        color: #155a96;
+        background: #e6f0fb;
+    }
+
+    .stTabs [aria-selected="true"] {
+        color: #145b9b !important;
+        background: #e1efff !important;
+        border-bottom: 3px solid #2878bd !important;
+    }
+
+    /* Text fields, selectors and number/date controls */
+    .stTextInput input, .stTextArea textarea,
+    .stNumberInput input, .stDateInput input {
+        color: #17324d !important;
+        background: #ffffff !important;
+        border: 1px solid #bfd2e5 !important;
+        border-radius: 10px !important;
+    }
+
+    [data-baseweb="select"] > div {
+        color: #17324d !important;
+        background: #ffffff !important;
+        border: 1px solid #bfd2e5 !important;
+        border-radius: 10px !important;
+    }
+
+    .stTextInput input::placeholder,
+    .stTextArea textarea::placeholder {
+        color: #8295a9 !important;
+    }
+
+    /* Buttons */
+    .stButton > button, .stFormSubmitButton > button {
+        color: #ffffff !important;
+        background: #2169a6 !important;
+        border: 1px solid #2169a6 !important;
+        border-radius: 10px !important;
+        font-weight: 600;
+        transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+
+    .stButton > button:hover, .stFormSubmitButton > button:hover {
+        color: #ffffff !important;
+        background: #174f82 !important;
+        border-color: #174f82 !important;
+        transform: translateY(-1px);
+    }
+
+    .stButton > button:disabled {
+        color: #eaf2fa !important;
+        background: #9bb6cf !important;
+        border-color: #9bb6cf !important;
+    }
+
+    /* File upload area */
+    [data-testid="stFileUploaderDropzone"] {
+        background: #e8f2fc !important;
+        border: 1.5px dashed #8eb3d5 !important;
+        border-radius: 14px !important;
+    }
+
+    [data-testid="stFileUploaderDropzone"] * {
+        color: #234b70 !important;
+    }
+
+    [data-testid="stFileUploaderDropzone"] button {
+        color: #ffffff !important;
+        background: #2169a6 !important;
+        border: 0 !important;
+    }
+
+    /* Expanders, tables and alerts */
+    [data-testid="stExpander"] {
+        background: #ffffff;
+        border: 1px solid #d6e3f0;
+        border-radius: 12px;
+    }
+
+    [data-testid="stDataFrame"] {
+        border: 1px solid #d6e3f0;
+        border-radius: 10px;
+    }
+
+    [data-testid="stAlert"] {
+        border-radius: 12px;
+    }
+
+    hr {
+        border-color: #d4e1ee;
+    }
+
+    @media (max-width: 640px) {
+        .hero { padding: 1.35rem; }
+        .hero h1 { font-size: 1.75rem; }
+        .stTabs [data-baseweb="tab"] { padding: .55rem .5rem; }
+    }
     </style>
     <div class="hero">
       <h1>🎓 CampusPulse AI</h1>
