@@ -1,8 +1,15 @@
 services:
   - type: web
-    name: amith-online-registration
-    runtime: docker
+    name: campuspulse-ai
+    runtime: python
     plan: free
-    dockerfilePath: ./registration-app/Dockerfile
-    dockerContext: ./registration-app
-    autoDeploy: true
+    buildCommand: cat CampusPulseAI_Source.part1 CampusPulseAI_Source.part2 > CampusPulseAI_Source.zip && python -c "import zipfile; zipfile.ZipFile('CampusPulseAI_Source.zip').extractall('app_src')" && pip install -r app_src/requirements.txt
+    startCommand: streamlit run app_src/app.py --server.address 0.0.0.0 --server.port $PORT
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_API_KEY
+        sync: false
