@@ -16,12 +16,20 @@ st.set_page_config(page_title="CampusPulse AI", page_icon="🎓", layout="wide")
 st.markdown(
     """
     <style>
-    :root { color-scheme: light; }
+    :root {
+        color-scheme: light;
+        --cp-ink: #17324d;
+        --cp-muted: #58718a;
+        --cp-blue: #2169a6;
+        --cp-blue-dark: #174f82;
+        --cp-bg: #f3f7fd;
+        --cp-panel: #ffffff;
+        --cp-line: #d4e1ee;
+    }
 
-    .stApp,
-    [data-testid="stAppViewContainer"] {
-        background: #f3f7fd;
-        color: #17324d;
+    html, body, .stApp, [data-testid="stAppViewContainer"] {
+        background: var(--cp-bg) !important;
+        color: var(--cp-ink) !important;
     }
 
     .block-container {
@@ -31,52 +39,44 @@ st.markdown(
     }
 
     header[data-testid="stHeader"] {
-        background: rgba(243, 247, 253, 0.92);
+        background: rgba(243, 247, 253, 0.98) !important;
     }
 
-    [data-testid="stSidebar"] {
-        background: #e8f1fb;
+    /* Force readable dark text across Streamlit's text-bearing elements. */
+    .stApp :is(h1,h2,h3,h4,h5,h6,p,li,label,span,small,strong,em,legend,summary),
+    .stApp [data-testid="stMarkdownContainer"],
+    .stApp [data-testid="stCaptionContainer"],
+    .stApp [data-testid="stWidgetLabel"] {
+        color: var(--cp-ink) !important;
+        opacity: 1 !important;
+    }
+
+    .stApp [data-testid="stSidebar"] {
+        background: #e8f1fb !important;
         border-right: 1px solid #d2e1f1;
     }
 
-    [data-testid="stSidebar"] * {
-        color: #173b5d;
+    [data-testid="stSidebar"] :is(h1,h2,h3,h4,p,span,label,small,strong) {
+        color: #173b5d !important;
+        opacity: 1 !important;
     }
 
     .hero {
         padding: 1.9rem 2rem;
         border-radius: 20px;
-        color: #ffffff;
+        color: #ffffff !important;
         background: linear-gradient(115deg, #12385f 0%, #1e5b96 58%, #347fbd 100%);
         box-shadow: 0 12px 28px rgba(27, 78, 125, 0.16);
         margin-bottom: 1.35rem;
     }
 
-    .hero h1 {
+    .stApp .hero h1, .stApp .hero p {
         color: #ffffff !important;
-        margin: 0;
-        font-size: 2.2rem;
-        letter-spacing: -0.025em;
-    }
-
-    .hero p {
-        color: #e5f1ff !important;
-        margin: .45rem 0 0 0;
-        font-size: 1rem;
-    }
-
-    .stApp h1, .stApp h2, .stApp h3, .stApp h4,
-    .stApp p, .stApp li, .stApp label,
-    [data-testid="stMarkdownContainer"] {
-        color: #17324d;
-    }
-
-    .stCaption, [data-testid="stCaptionContainer"] {
-        color: #58718a !important;
+        opacity: 1 !important;
     }
 
     .small-note {
-        color: #58718a;
+        color: var(--cp-muted) !important;
         font-size: .88rem;
     }
 
@@ -87,14 +87,14 @@ st.markdown(
     }
 
     .stTabs [data-baseweb="tab"] {
-        color: #45627f;
+        color: #45627f !important;
         background: transparent;
         border-radius: 10px 10px 0 0;
         padding: .65rem .85rem;
     }
 
     .stTabs [data-baseweb="tab"]:hover {
-        color: #155a96;
+        color: #155a96 !important;
         background: #e6f0fb;
     }
 
@@ -104,13 +104,20 @@ st.markdown(
         border-bottom: 3px solid #2878bd !important;
     }
 
-    /* Text fields, selectors and number/date controls */
+    /* Inputs */
     .stTextInput input, .stTextArea textarea,
     .stNumberInput input, .stDateInput input {
         color: #17324d !important;
         background: #ffffff !important;
         border: 1px solid #bfd2e5 !important;
         border-radius: 10px !important;
+        opacity: 1 !important;
+    }
+
+    .stTextInput input::placeholder,
+    .stTextArea textarea::placeholder {
+        color: #8295a9 !important;
+        opacity: 1 !important;
     }
 
     [data-baseweb="select"] > div {
@@ -120,26 +127,25 @@ st.markdown(
         border-radius: 10px !important;
     }
 
-    .stTextInput input::placeholder,
-    .stTextArea textarea::placeholder {
-        color: #8295a9 !important;
-    }
-
     /* Buttons */
-    .stButton > button, .stFormSubmitButton > button {
+    .stButton > button, .stFormSubmitButton > button,
+    [data-testid="stFileUploaderDropzone"] button {
         color: #ffffff !important;
         background: #2169a6 !important;
         border: 1px solid #2169a6 !important;
         border-radius: 10px !important;
         font-weight: 600;
-        transition: background .15s ease, border-color .15s ease, transform .15s ease;
+        opacity: 1 !important;
+    }
+
+    .stButton > button *, .stFormSubmitButton > button * {
+        color: #ffffff !important;
     }
 
     .stButton > button:hover, .stFormSubmitButton > button:hover {
         color: #ffffff !important;
         background: #174f82 !important;
         border-color: #174f82 !important;
-        transform: translateY(-1px);
     }
 
     .stButton > button:disabled {
@@ -155,19 +161,13 @@ st.markdown(
         border-radius: 14px !important;
     }
 
-    [data-testid="stFileUploaderDropzone"] * {
+    [data-testid="stFileUploaderDropzone"] :is(p,span,small) {
         color: #234b70 !important;
-    }
-
-    [data-testid="stFileUploaderDropzone"] button {
-        color: #ffffff !important;
-        background: #2169a6 !important;
-        border: 0 !important;
     }
 
     /* Expanders, tables and alerts */
     [data-testid="stExpander"] {
-        background: #ffffff;
+        background: #ffffff !important;
         border: 1px solid #d6e3f0;
         border-radius: 12px;
     }
@@ -181,9 +181,7 @@ st.markdown(
         border-radius: 12px;
     }
 
-    hr {
-        border-color: #d4e1ee;
-    }
+    hr { border-color: #d4e1ee; }
 
     @media (max-width: 640px) {
         .hero { padding: 1.35rem; }
